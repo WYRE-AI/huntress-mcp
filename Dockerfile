@@ -1,5 +1,5 @@
 # Multi-stage build for efficient container size
-FROM node:26-alpine AS builder
+FROM node:26.15.1-alpine AS builder
 
 # Build arguments
 ARG VERSION="unknown"
@@ -28,7 +28,7 @@ RUN npm run build
 RUN npm prune --omit=dev
 
 # Production stage
-FROM node:26-alpine AS production
+FROM node:26.15.1-alpine AS production
 
 # Pull latest Alpine package fixes (e.g. OpenSSL) even when the base layer is cached
 RUN apk -U upgrade --no-cache
